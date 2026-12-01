@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon.svg" alt="" width="20" height="20">
+    <h1>LLM → Notion</h1>
+  </header>
+
+  <label class="row">
+    <input type="checkbox" id="enabled">
+    <span>Convert copies on chat sites</span>
+  </label>
+  <label class="row">
+    <input type="checkbox" id="patchCopyButtons">
+    <span>Also fix the sites' own Copy buttons</span>
+  </label>
+  <label class="row select">
+    <span>Inline math as</span>
+    <select id="inlineDelimiter">
+      <option value="$$">$$x$$ (Notion default)</option>
+      <option value="$">$x$</option>
+    </select>
+  </label>
+
+  <section>
+    <button id="convert" type="button">Convert clipboard</button>
+    <p class="hint">Copied from somewhere else? This rewrites the current clipboard
+      (rich text or Markdown) as Notion-ready Markdown.</p>
+    <p id="status" role="status"></p>
+    <textarea id="preview" readonly hidden spellcheck="false"></textarea>
+  </section>
+
+  <script src="../src/converter.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

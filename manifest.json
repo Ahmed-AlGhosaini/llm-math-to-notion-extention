@@ -1,0 +1,88 @@
+{
+  "manifest_version": 3,
+  "name": "LLM → Notion Markdown",
+  "version": "1.0.0",
+  "description": "Copy answers from ChatGPT, Claude, Gemini and other chat assistants as plain Markdown that Notion renders on paste, math equations included.",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "llm-to-notion@local",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "permissions": ["storage", "clipboardRead", "clipboardWrite", "contextMenus", "scripting", "activeTab"],
+  "host_permissions": [
+    "https://claude.ai/*",
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://gemini.google.com/*",
+    "https://aistudio.google.com/*",
+    "https://chat.deepseek.com/*",
+    "https://www.perplexity.ai/*",
+    "https://grok.com/*",
+    "https://chat.mistral.ai/*",
+    "https://copilot.microsoft.com/*",
+    "https://poe.com/*",
+    "https://huggingface.co/chat/*",
+    "https://chat.qwen.ai/*",
+    "https://www.kimi.com/*"
+  ],
+  "background": {
+    "scripts": ["src/background.js"]
+  },
+  "action": {
+    "default_title": "LLM → Notion",
+    "default_popup": "popup/popup.html",
+    "default_icon": "icons/icon.svg"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://gemini.google.com/*",
+        "https://aistudio.google.com/*",
+        "https://chat.deepseek.com/*",
+        "https://www.perplexity.ai/*",
+        "https://grok.com/*",
+        "https://chat.mistral.ai/*",
+        "https://copilot.microsoft.com/*",
+        "https://poe.com/*",
+        "https://huggingface.co/chat/*",
+        "https://chat.qwen.ai/*",
+        "https://www.kimi.com/*"
+      ],
+      "js": ["src/converter.js", "src/content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://gemini.google.com/*",
+        "https://aistudio.google.com/*",
+        "https://chat.deepseek.com/*",
+        "https://www.perplexity.ai/*",
+        "https://grok.com/*",
+        "https://chat.mistral.ai/*",
+        "https://copilot.microsoft.com/*",
+        "https://poe.com/*",
+        "https://huggingface.co/chat/*",
+        "https://chat.qwen.ai/*",
+        "https://www.kimi.com/*"
+      ],
+      "js": ["src/converter.js", "src/page-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}
